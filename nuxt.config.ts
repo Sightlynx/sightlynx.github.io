@@ -28,4 +28,10 @@ export default defineNuxtConfig({
       routes: ['/'],
     },
   },
+  app: {
+    baseURL:
+      process.env.NUXT_APP_BASE_URL ||
+      (process.env.NODE_ENV === 'production' ? '/landing/' : '/'),
+    buildAssetsDir: '/_nuxt/',
+  },
 });
