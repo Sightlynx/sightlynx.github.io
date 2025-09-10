@@ -21,11 +21,12 @@ export default defineNuxtConfig({
       pathPrefix: false,
     },
   ],
-  // GitHub Pages configuration
+  // GitHub Pages configuration - чистая статика
   ssr: false,
   nitro: {
     prerender: {
       routes: ['/'],
+      crawlLinks: true,
     },
   },
   app: {
