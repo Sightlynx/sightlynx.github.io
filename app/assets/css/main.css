@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-slate-900 text-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-green-500 hover:bg-green-600 text-slate-900 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent hover:bg-white/10 text-white font-semibold py-3 px-8 rounded-lg border-2 border-green-500 transition-all duration-300;
+  }
+
+  .section-padding {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:transform hover:scale-105 hover:shadow-2xl;
+  }
+
+  .text-green {
+    @apply text-green-400;
+  }
+
+  .bg-dark-teal {
+    background-color: #0f172a;
+  }
+
+  .bg-darker-teal {
+    background-color: #020617;
+  }
+
+  /* 3D Transform utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  .transform-gpu {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-2 {
+    transform: rotateY(2deg);
+  }
+
+  .rotate-y-3 {
+    transform: rotateY(3deg);
+  }
+
+  .translate-z-8 {
+    transform: translateZ(8px);
+  }
+
+  .translate-z-12 {
+    transform: translateZ(12px);
+  }
+
+  .translate-z-16 {
+    transform: translateZ(16px);
+  }
+
+  /* Futuristic hover effects */
+  .futuristic-hover {
+    @apply transform-gpu transition-all duration-500 hover:scale-105 hover:rotate-y-2 hover:translate-z-8;
+  }
+
+  .futuristic-card {
+    @apply transform-gpu transition-all duration-500 hover:scale-105 hover:rotate-y-2 hover:translate-z-12 shadow-2xl hover:shadow-green-500/20;
+  }
+
+  /* Floating elements */
+  .floating-element {
+    @apply transform-gpu animate-pulse transition-all duration-1000 hover:scale-150;
+  }
+
+  /* Glow effects */
+  .glow-green {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+  }
+
+  .glow-green-strong {
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+  }
+
+  /* 3D Background animations */
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+
+  .animate-float-slow {
+    animation: float 10s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) translateZ(0px);
+    }
+    50% {
+      transform: translateY(-20px) translateZ(10px);
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg) translateZ(0px);
+    }
+    to {
+      transform: rotate(360deg) translateZ(0px);
+    }
+  }
+
+  /* 3D Grid hover effects */
+  .grid-cell-3d {
+    @apply transform-gpu transition-all duration-1000 hover:scale-110 hover:translate-z-4;
+  }
+
+  /* Parallax background */
+  .parallax-bg {
+    transform: translateZ(-1px) scale(2);
+  }
+
+  /* Tech grid effects */
+  .tech-grid-cell {
+    @apply transform-gpu transition-all duration-200 hover:scale-110;
+  }
+
+  .tech-particle {
+    @apply transform-gpu transition-all duration-300;
+  }
+
+  /* Glowing tech elements */
+  .tech-glow {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+  }
+
+  .tech-glow-strong {
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+  }
+
+  /* Tech pulse animation */
+  .tech-pulse {
+    animation: techPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes techPulse {
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.1);
+    }
+  }
+
+  /* Mobile menu animations */
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Mobile menu scrollbar */
+  .mobile-menu-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 197, 94, 0.3) transparent;
+  }
+
+  .mobile-menu-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .mobile-menu-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .mobile-menu-scroll::-webkit-scrollbar-thumb {
+    background: rgba(34, 197, 94, 0.3);
+    border-radius: 2px;
+  }
+
+  .mobile-menu-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 197, 94, 0.5);
+  }
+}
