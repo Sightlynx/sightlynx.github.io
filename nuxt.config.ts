@@ -7,9 +7,6 @@ export default defineNuxtConfig({
   fonts: {
     families: [{ name: 'Inter', provider: 'google' }],
   },
-  dirs: {
-    components: ['~/shared/ui', '~/features', '~/widgets'],
-  },
   components: [
     {
       path: '~/shared/ui',

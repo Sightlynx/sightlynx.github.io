@@ -5,21 +5,16 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
-  id: {
-    type: String,
-    default: '',
-  },
-  padding: {
-    type: String,
-    default: 'lg',
-    validator: value => ['sm', 'md', 'lg', 'xl'].includes(value),
-  },
-  background: {
-    type: String,
-    default: 'default',
-    validator: value => ['default', 'dark', 'darker'].includes(value),
-  },
+interface Props {
+  id?: string;
+  padding?: 'sm' | 'md' | 'lg' | 'xl';
+  background?: 'default' | 'dark' | 'darker';
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  id: '',
+  padding: 'lg',
+  background: 'default',
 });
 
 const sectionClasses = computed(() => {
@@ -30,13 +25,13 @@ const sectionClasses = computed(() => {
     md: 'py-16',
     lg: 'py-20',
     xl: 'py-24',
-  };
+  } as const;
 
   const backgrounds = {
     default: 'bg-slate-900',
     dark: 'bg-slate-800',
     darker: 'bg-darker-teal',
-  };
+  } as const;
 
   return `${baseClasses} ${paddings[props.padding]} ${backgrounds[props.background]}`;
 });

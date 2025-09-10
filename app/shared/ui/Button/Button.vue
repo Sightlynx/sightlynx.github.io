@@ -5,21 +5,16 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
-  variant: {
-    type: String,
-    default: 'primary',
-    validator: value => ['primary', 'secondary'].includes(value),
-  },
-  size: {
-    type: String,
-    default: 'md',
-    validator: value => ['sm', 'md', 'lg'].includes(value),
-  },
-  type: {
-    type: String,
-    default: 'button',
-  },
+interface Props {
+  variant?: 'primary' | 'secondary';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  variant: 'primary',
+  size: 'md',
+  type: 'button',
 });
 
 const emit = defineEmits(['click']);
@@ -33,13 +28,13 @@ const buttonClasses = computed(() => {
       'bg-green-500 hover:bg-green-600 text-slate-900 hover:brightness-110',
     secondary:
       'bg-transparent hover:bg-white/10 text-white border-2 border-green-500 hover:border-green-400',
-  };
+  } as const;
 
   const sizes = {
     sm: 'py-2 px-4 text-sm',
     md: 'py-3 px-8',
     lg: 'py-4 px-12 text-lg',
-  };
+  } as const;
 
   return `${baseClasses} ${variants[props.variant]} ${sizes[props.size]}`;
 });

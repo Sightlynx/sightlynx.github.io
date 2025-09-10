@@ -5,12 +5,12 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
-  size: {
-    type: String,
-    default: 'lg',
-    validator: value => ['sm', 'md', 'lg', 'xl'].includes(value),
-  },
+interface Props {
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  size: 'lg',
 });
 
 const containerClasses = computed(() => {
@@ -21,7 +21,7 @@ const containerClasses = computed(() => {
     md: 'max-w-5xl',
     lg: 'max-w-7xl',
     xl: 'max-w-8xl',
-  };
+  } as const;
 
   return `${baseClasses} ${sizes[props.size]}`;
 });
