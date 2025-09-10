@@ -21,7 +21,6 @@ export default defineNuxtConfig({
       pathPrefix: false,
     },
   ],
-  // GitHub Pages configuration - без префикса
   ssr: false,
   nitro: {
     prerender: {
