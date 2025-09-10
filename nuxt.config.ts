@@ -21,7 +21,7 @@ export default defineNuxtConfig({
       pathPrefix: false,
     },
   ],
-  // GitHub Pages configuration - чистая статика
+  // GitHub Pages configuration - без префикса
   ssr: false,
   nitro: {
     prerender: {
@@ -30,7 +30,7 @@ export default defineNuxtConfig({
     },
   },
   app: {
-    baseURL: process.env.NUXT_APP_BASE_URL || '/landing/',
+    baseURL: '/', // Без префикса
     buildAssetsDir: '/_nuxt/',
   },
 });
