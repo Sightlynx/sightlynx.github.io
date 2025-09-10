@@ -30,7 +30,7 @@ jobs:
         run: npm run generate
         env:
           NODE_ENV: production
-          NUXT_APP_BASE_URL: '/'
+          NUXT_APP_BASE_URL: '/landing/'
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
