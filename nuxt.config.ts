@@ -33,6 +33,7 @@ export default defineNuxtConfig({
     baseURL:
       process.env.NUXT_APP_BASE_URL ||
       (process.env.NODE_ENV === 'production' ? '/landing/' : '/'),
-    buildAssetsDir: '/_nuxt/',
+    buildAssetsDir:
+      process.env.NODE_ENV === 'production' ? '/landing/_nuxt/' : '/_nuxt/',
   },
 });
